@@ -1,0 +1,29 @@
+# Répertoires et fichiers locaux Terraform
+**/.terraform/*
+.terraform/
+.terraform.lock.hcl.bak
+
+# Fichiers d'état Terraform (peuvent contenir des secrets)
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Fichiers d'identifiants et secrets (ne jamais versionner)
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*.secret
+*.secrets
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Fichiers système et éditeur
+.DS_Store
+Thumbs.db
