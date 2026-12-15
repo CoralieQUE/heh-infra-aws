@@ -162,13 +162,13 @@ jobs:
           checkov -d . --framework terraform --compact --soft-fail
 
       - name: Run Infracost
-          id: infracost
-          env:
-            INFRACOST_VERSION: v0.10.54
-          run: |
-            curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
-            infracost breakdown --path . --format json --out-file infracost.json
-            infracost output --path infracost.json --format table > infracost_table.txt || true
+        id: infracost
+        env:
+          INFRACOST_VERSION: v0.10.54
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
+          infracost breakdown --path . --format json --out-file infracost.json
+          infracost output --path infracost.json --format table > infracost_table.txt || true
 
       - name: Terraform plan
         id: plan
