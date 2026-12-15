@@ -51,7 +51,7 @@ jobs:
       - name: Run Infracost
         id: infracost
         run: |
-          curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
+          INFRACOST_VERSION=v0.10.54 curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
           infracost breakdown --path . --format json --out-file infracost.json
           infracost output --path infracost.json --format table > infracost_table.txt || true
 
@@ -160,7 +160,7 @@ jobs:
       - name: Run Infracost
         id: infracost
         run: |
-          curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
+          INFRACOST_VERSION=v0.10.54 curl -fsSL https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh | sh
           infracost breakdown --path . --format json --out-file infracost.json
           infracost output --path infracost.json --format table > infracost_table.txt || true
 
